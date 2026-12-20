@@ -1,0 +1,6 @@
+name = "FullFockCausalDilation"
+version = "1.0.0"
+defaultTargets = ["FullFockCausalDilation"]
+
+[[lean_lib]]
+name = "FullFockCausalDilation"

@@ -1,0 +1,38 @@
+{
+  "bundle": "full-fock-ucp-causal-dilation-v6",
+  "version": "6.0.0",
+  "date": "2026-12-18",
+  "author": "Whetstone Math",
+  "license": "MIT",
+  "paper": {
+    "source": "paper/main.tex",
+    "pdf": "paper/main.pdf",
+    "pages": 15,
+    "figures": [
+      "paper/figures/fig1_fock_convergence.pdf",
+      "paper/figures/fig2_localization_transition.pdf",
+      "paper/figures/fig3_witness_localization.pdf"
+    ]
+  },
+  "assets": [
+    "assets/overview.png"
+  ],
+  "data": [
+    "data/witnesses_exact.json"
+  ],
+  "requirements": "requirements.txt",
+  "scripts": [
+    "scripts/verify.py",
+    "scripts/test_verify_negative.py",
+    "scripts/make_figures.py"
+  ],
+  "negative_control_count": 33,
+  "lean": {
+    "root": "lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "loc": 1288,
+    "public_theorems": 62,
+    "headline_theorems": 26,
+    "audited_declarations": 173
+  }
+}

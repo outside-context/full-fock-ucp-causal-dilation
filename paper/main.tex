@@ -1,0 +1,623 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cT}{\mathbb{T}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\Diff}{\mathsf{D}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\spec}{\sigma}
+\newcommand{\ess}{\mathrm{ess}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sa}{\mathrm{sa}}
+
+\hypersetup{
+  pdftitle={A Universal Completely Positive Realization of Rank-One Selected Roots and Its Fock-Space Localization Threshold},
+  pdfauthor={Whetstone Math},
+  pdfcreator={},
+  pdfproducer={},
+}
+
+\title{\Large\bfseries A Universal Completely Positive Realization of Rank-One Selected Roots\\and Its Fock-Space Localization Threshold}
+\author{Whetstone Math}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study operator-theoretic realizations of rank-one selected-root spectral problems ($\ker(wI - T - iS) \neq \{0\}$, $S = |e_0\rangle\langle e_0| - \Delta$, $\Delta \succeq 0$) arising from causal dissipative operator pencils $M(\vec{k}) = \sum_{j=1}^D k_j V_j - iH$ on $\cH = \C e_0 \oplus \cK$ ($H = 0 \oplus H_\perp$, $H_{s,\perp} \succeq I_{\cK}$, $\|\sum_j \hat{n}_j V_j\|_{\op} \le 1$).
+\emph{First (Theorem~A)}, an explicit Stinespring isometry $W : \cF(\cK) \to \cF(\cK) \otimes \cH$ on Voiculescu's full Fock space defines a single damping-dependent unital completely positive (UCP) linear map $\Phi_{H_s}(T) = W^\dagger(I\otimes T)W$ that realizes the $\C^-$-selected root $m_{S,T}(w) = \langle\Omega, (wI - \Phi_{H_s}(T))^{-1}\Omega\rangle$ simultaneously for all bounded $T$ on the forward tube $\cT_+^{(D)}$, lifting causal pencils onto unit-damping normal realizations ($\RePart\widehat{H}_\perp = I$) while preserving reality, reversibility, and depth-$d$ mixed moments and hydrodynamic Taylor jets through order $2d+1$.
+\emph{Second (Theorem~B)}, universality fails sharply at rank two: for $S = \diag(1, 1, -\delta)$ ($\delta > 0$), no real-linear Hermiticity-preserving map on $\mathrm{Herm}(3)$ can simultaneously realize both $\C^-$-selected root functions on $\C^+$ via a fixed rank-2 projection, whereas $\delta = 0$ succeeds trivially.
+\emph{Third (Theorem~C)}, rank-one tube factorization rules out invisible collisions in $\cT_+^{(1)}$, while depth-$d$ truncation equals the $d$-th Picard iterate of a strict holomorphic self-map of $\C^-$, yielding geometric convergence and a tube-radius supremum reduction to finite-dimensional normal realizations.
+\emph{Fourth (Theorem~D)}, for a finite-dimensional causal pencil normalized at reference damping scale $\gamma_0 \le \inf\spec(H_{s,\perp})$, along any continuous simple hydrodynamic branch $\omega_h(k)$ with invertible nonconserved Schur block, an exact operator block-$LDU$ factorization governs the first-contact localization threshold of this Fock dilation: discrete simplicity holds for $\max(\ell_R(k), \ell_L(k)) < 1$ ($\ell_{R/L}(k) := \|\Delta^{1/2} x_{R/L}(k)\|_2$), whereas $\ell_R(k) = 1$ (or $\ell_L(k) = 1$) yields a Weyl singular sequence for $\widehat{M}(k) - \omega_h(k)I$ (or its adjoint), proving $\omega_h(k) \in \spec_{\ess}(\widehat{M}(k))$ (specializing on real $k$ to $\ImPart\omega_h(k) = -1 \iff \ell_R(k) = 1$), paired with a Borel--Carath\'eodory bound on finite-depth truncations and certified bounds on rational/dyadic nonreversible witnesses.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+In linear relativistic dissipative hydrodynamics, kinetic theory, and symmetric-hyperbolic PDEs~\cite{Heller:2022ejw,Heller:2023jtd,Gavassino:2023caus,Gavassino:2026prx,Hoult:2023clg,Serantes:2026ser}, causal dispersion branches arise from operator pencils
+\begin{equation}
+\label{eq:pencil}
+  M(\vec{k}) \;=\; \sum_{j=1}^D k_j V_j - i H, \qquad H \;=\; 0 \oplus H_\perp, \qquad H_\perp \;=\; H_{s,\perp} + i A_\perp,
+\end{equation}
+acting on a complex Hilbert space $\cH = \C e_0 \oplus \cK$ with conserved unit vector $e_0$ ($H e_0 = H^\dagger e_0 = 0$), bounded self-adjoint velocity operators $V_1, \dots, V_D$ satisfying the $(D+1)$-dimensional relativistic causality bound $\|\sum_{j=1}^D \hat{n}_j V_j\|_{\op} \le 1$ ($\forall \hat{n} \in S^{D-1}$), bounded self-adjoint $A = 0 \oplus A_\perp$, and strictly coercive symmetric damping $H_{s,\perp} = H_{s,\perp}^\dagger \succeq \gamma_{\min} I_{\cK}$ ($\gamma_{\min} := \inf\spec(H_{s,\perp}) > 0$). Given any chosen reference damping scale $0 < \gamma_0 \le \gamma_{\min}$, rescaling $H \mapsto H/\gamma_0$ normalizes $H_{s,\perp} \succeq I_{\cK}$ (taking $\gamma_0 = \gamma_{\min}$ in Section~\ref{sec:witnesses} and $\gamma_0 = 1 \le h$ in Example~\ref{ex:analytic}) without altering dimensionless radius--diffusivity products $R\cdot\Diff_{\mathrm{hydro}}$, where the hydrodynamic diffusivity (quadratic coefficient of $\omega_h(k) = c_s k - i\Diff_{\mathrm{hydro}} k^2 + \dots$ in $D = 1$) is given by the \emph{full} nonconserved inverse~\cite{Serantes:2026ser,Hydrohedron:2026}
+\begin{equation}
+\label{eq:D_hydro}
+  \Diff_{\mathrm{hydro}} \;:=\; \big\langle u,\; H_\perp^{-1} u \big\rangle \;=\; \big\langle u,\; (H_{s,\perp} + i A_\perp)^{-1} u \big\rangle, \qquad u \;:=\; P_\perp V e_0.
+\end{equation}
+(For real pencils where $H_{s,\perp}, V$ are real symmetric and $iA_\perp$ is real skew-symmetric, $\Diff_{\mathrm{hydro}} \in \R$ is automatically real and strictly positive when $u \neq 0$; for general complex Hermitian controls, inequalities are formulated in terms of $\RePart\Diff_{\mathrm{hydro}}$.)
+
+\paragraph{Selected-Root Herglotz Theory and Prior Lineage.}
+Setting $w := \omega + i$ and $S := I - H_s = |e_0\rangle\langle e_0| - \Delta$ ($\Delta := H_{s,\perp} - I_{\cK} \succeq 0$, $H_s := 0 \oplus H_{s,\perp}$), the spectral condition $\omega \in \spec(M(\vec{k}))$ rearranges identically to singularity of the shifted pencil
+\begin{equation}
+\label{eq:selected_root_eq}
+  0 \;\in\; \spec\!\big(w I - T(\vec{k}) - i S\big), \qquad T(\vec{k}) \;:=\; A + \sum_{j=1}^D k_j V_j,
+\end{equation}
+equivalently $m_{S, T(\vec{k})}(w) = -i$ on the forward causal tube $\cT_+^{(D)} := \{(w, \vec{k}) \in \C \times \C^D : \ImPart w > \|\ImPart\vec{k}\|_2\}$. For finite Hermitian matrices $S, T$, Dinh, Le, and Vuong~\cite{DinhLeVuong:2026} (building on Hein\"avaara's tracial joint spectral measures~\cite{Heinavaara:2025}, extended to finite von Neumann algebras in~\cite{PaunescuRadulescuThom:2026,DinhHoLe:2026}) proved that the sum $m_{S,T}(w)$ of $\C^-$-eigenvalues of $S(wI - T)^{-1}$ admits a Cauchy--Stieltjes representation of total mass $\Tr S_+$. In~\cite{Hydrohedron:2026}, specializing this scalar measure to $S = I - H_s$ ($\rank S_+ = 1$) in $D = 1$ gave an all-order reversible-to-RTA collapse via Voiculescu's free $R$-transform~\cite{Voiculescu:1986,NicaSpeicher:2006}, while finite-order nonreversible jets were realized by normal matrices via Egerv\'ary's finite unitary dilation~\cite{Egervary:1954}.
+
+Our construction sits at the intersection of two established traditions:
+\begin{itemize}
+  \item \emph{Operator-valued Fock, Jacobi, and convolution-power realization theory:} Stinespring's dilation theorem~\cite{Stinespring:1955}, operator-valued semicircular Dyson equations~\cite{Helton:2007}, operator-valued Jacobi, free-Meixner, and depth-two Fock models~\cite{BozejkoLeinertSpeicher:1996,Lenczewski:2007,Anshelevich:2007,AnshelevichWilliams:2016,AnshelevichMashburn:2024a,AnshelevichMashburn:2024b}, operator-valued free convolution powers~\cite{AnshelevichBelinschiFevrierNica:2013,Shlyakhtenko:2011,CharlesworthJekel:2026}, tree-level Green-function recursions and critical-growth Weyl sequences~\cite{AngelFriedmanHoory:2015,Keller:2011}, and free Pick/Nevanlinna realizations~\cite{PascoeTullyDoyle:2017}. For invertible $L$, the underlying weighted Fock operator template is unitarily equivalent to Anshelevich's two-leg free-Meixner Fock space~\cite{Anshelevich:2007} (and specializes at scalar damping to~\cite{AnshelevichMashburn:2024b}; Remark~\ref{rem:anshelevich_mashburn}); our new contributions are the explicit damping-selected UCP Stinespring assignment~\eqref{eq:W_def}--\eqref{eq:Phi_def} for arbitrary (even unbounded) damping and controls, the simultaneous selected-root realization across $\cT_+^{(D)}$, the sharp rank-two obstruction (Theorem~B), and the nonnormal two-sided localization criterion for this dilation (Theorem~D).
+  \item \emph{Hydrodynamic pole absorption into continuous spectra:} The migration of a diffusive pole into an essential-spectrum cut while its Taylor series remains analytic beyond the cut is a well-known phenomenon in relaxation-time kinetic theory~\cite{Romatschke:2015gic,KurkelaWiedemann:2019,Grozdanov:2019uhi,KogelbauerKarlin:2023,Bajec:2024,Gavassino:2024,Gavassino:2026prx,Gavassino:2026nn}: in uniform RTA ($\omega(k) = -i + ik\cot k$), $R_{\mathrm{phys}}\Diff = \frac{\pi}{6}$ while $R_{\mathrm{Taylor}}\Diff = \frac{\pi}{3} > \frac{8}{3\pi}$, and for semicircular velocity laws $R_{\mathrm{Taylor}} = \infty$~\cite{Hydrohedron:2026}. Theorem~D provides an explicit finite-dimensional eigenvector criterion ($\ell_{R/L}(k) = \|\Delta^{1/2} x_{R/L}(k)\|_2 < 1$ vs.\ $= 1$) governing subcritical survival and critical delocalization into $\spec_{\ess}(\widehat{M}(k))$ for the Fock dilation at a chosen reference scale $\gamma_0$.
+\end{itemize}
+We emphasize that Open Problem~1 of~\cite{Hydrohedron:2026} asks specifically about \emph{finite-dimensional or globally discrete-pole} normal oscillatory pencils at fixed $R_{\mathrm{phys}}$ (extending the non-dissipative $\frac{8}{3\pi}$ quadratic ceiling of Pajer--Salehian~\cite{Pajer:2026ps}, alongside the related dispersion-law framework of Creminelli et al.~\cite{Creminelli:2026}, transferred to reversible dissipative pencils in~\cite{Hydrohedron:2026}); that finite-dimensional / discrete-pole question remains open. Our contribution is the universal germ-preserving UCP realization together with its sharp rank-two obstruction and construction-dependent essential-spectrum localization criterion.
+
+\section{Theorem A: Universal Rank-One Full-Fock UCP Realization}
+\label{sec:thmA}
+
+Let $\cH = \C e_0 \oplus \cK$ be a complex Hilbert space, and let $H_s = 0 \oplus H_{s,\perp}$ where $H_{s,\perp}$ is a (possibly unbounded) self-adjoint operator on $\cK$ with $\inf\spec(H_{s,\perp}) \ge 1$. Define the bounded positive contractions
+\begin{equation}
+\label{eq:JL}
+  J \;:=\; H_{s,\perp}^{-1/2}, \qquad L \;:=\; (I_{\cK} - H_{s,\perp}^{-1})^{1/2}, \qquad J^2 + L^2 \;=\; I_{\cK}.
+\end{equation}
+On Voiculescu's full Fock space $\cF(\cK) := \C\Omega \oplus \bigoplus_{n=1}^\infty \cK^{\otimes n}$ with vacuum projection $P_\Omega := |\Omega\rangle\langle\Omega|$, define the linear operator $W : \cF(\cK) \to \cF(\cK) \otimes \cH$ by
+\begin{equation}
+\label{eq:W_def}
+  W\Omega \;:=\; \Omega \otimes e_0, \qquad
+  W(\xi \otimes x) \;:=\; (\xi \otimes Lx)\otimes e_0 + \xi \otimes (0 \oplus Jx) \quad (\xi \in \cK^{\otimes(n-1)},\; x \in \cK,\; n \ge 1),
+\end{equation}
+and the $H_{s,\perp}$-dependent linear map $\Phi_{H_s} : B(\cH) \to B(\cF(\cK))$ by
+\begin{equation}
+\label{eq:Phi_def}
+  \Phi_{H_s}(T) \;:=\; W^\dagger (I_{\cF(\cK)} \otimes T) W.
+\end{equation}
+For any $T = \begin{psmallmatrix} a & c \\ b & C \end{psmallmatrix} \in B(\cH)$ (Hermitian or non-Hermitian, with $a \in \C$, $b \in \cK$, $c \in \cK^*$, $C \in B(\cK)$), setting $R := P_\Omega \oplus \bigoplus_{n\ge 1} I^{\otimes(n-1)} \otimes L$ and right creation $r(u)\xi := \xi \otimes u$ gives the block-Jacobi expansion
+\begin{equation}
+\label{eq:Phi_jacobi}
+  \Phi_{H_s}(T) \;=\; a R^2 \;+\; \Big(0 \oplus \bigoplus_{n=1}^\infty I^{\otimes(n-1)} \otimes J C J\Big) \;+\; r(Jb) R \;+\; R\, r(J c^\dagger)^\dagger.
+\end{equation}
+To handle arbitrary (possibly unbounded) $\Delta := H_{s,\perp} - I_{\cK} \succeq 0$ without domain ambiguity, define the bounded operator $\mathcal{G}(\lambda, w; T) := J(wI - C)J + \lambda L^2 \in B(\cK)$ for $\lambda \in \C^+$ and $(w, T)$ obeying $\ImPart(wI - T) \succeq \eta I > 0$ ($\ImPart X := \frac{1}{2i}(X - X^\dagger)$). Since $\ImPart\mathcal{G}(\lambda, w; T) \succeq \eta J^2 + (\ImPart\lambda) L^2 \succeq \min\{\eta, \ImPart\lambda\} I_{\cK}$, $\mathcal{G}(\lambda, w; T)$ is boundedly invertible and satisfies $J\mathcal{G}(\lambda, w; T)^{-1}J = (wI - C + \lambda\Delta)^{-1}$ in the closed quadratic-form sense on $\cK$.
+
+\begin{definition}[Selected Root via Denjoy--Wolff Fixed Point]
+\label{def:selected_root}
+For any $T \in B(\cH)$ and $w \in \C$ with $\ImPart(wI - T) \succeq \eta I > 0$, define $f_{w,T} : \C^+ \to \C^+$ by
+\begin{equation}
+\label{eq:f_map}
+  f_{w,T}(\lambda) \;:=\; w - a - c\, J \mathcal{G}(\lambda, w; T)^{-1} J b.
+\end{equation}
+Setting $y := \mathcal{G}(\lambda, w; T)^{-1} J b \in \cK$ and $x := Jy \in \cD(\Delta^{1/2})$ (so $J(wI - C)x + \lambda L^2 y = J b$, i.e., $(wI - C + \lambda\Delta)x = b$ in form sense, and $\langle x, \Delta x\rangle = \|Ly\|^2$), direct evaluation gives
+\begin{align}
+\label{eq:im_f_est}
+  \ImPart f_{w,T}(\lambda) &\;=\; \ImPart\!\big(w - a - c x\big) \;=\; \ImPart\!\Big(\langle(1, x), (wI - T)(1, x)\rangle + \lambda\|Ly\|^2\Big) \nonumber\\
+  &\;=\; \big\langle(1, x),\, \ImPart(wI - T)(1, x)\big\rangle + (\ImPart\lambda)\|Ly\|^2 \;\ge\; \eta(1 + \|x\|^2) \;\ge\; \eta.
+\end{align}
+Moreover, $|f_{w,T}(\lambda)| \le |w - a| + \|c\|\|b\|/\eta$ (since $\|J\mathcal{G}^{-1}J\| \le \eta^{-1}$ by $\ImPart\mathcal{G} \succeq \eta J^2$). Hence $f_{w,T}$ maps $\C^+$ into a relatively compact subset of $\C^+$ and admits a unique fixed point $\lambda_*(w, T) \in \C^+$ with $|f'_{w,T}(\lambda_*)| < 1$ (Schwarz--Pick contraction). We define the \emph{selected root} by $m_{S,T}(w) := \lambda_*(w, T)^{-1} \in \C^-$; equivalently, $F_{w,T}(\mu) := f_{w,T}(\mu^{-1})^{-1}$ maps $\C^-$ strictly inside itself with unique fixed point $m_{S,T}(w)$. When $\dim\cH < \infty$, the Schur-complement equivalence $\det(wI - T - \lambda S) = 0 \iff \lambda = f_{w,T}(\lambda)$ for $\lambda \in \C^+$ shows directly that $m_{S,T}(w) = \lambda_*^{-1}$ is the unique $\C^-$-eigenvalue of $S(wI - T)^{-1}$ for arbitrary (not necessarily Hermitian) $T$ obeying $\ImPart(wI - T) \succ 0$, specializing for Hermitian $T$ to~\cite[Lemma~3.2]{DinhLeVuong:2026}.
+\end{definition}
+
+\begin{theorem}[Theorem~A: Universal Rank-One Full-Fock UCP Realization]
+\label{thm:A}
+Let $H_s = 0 \oplus H_{s,\perp}$ with $H_{s,\perp} = H_{s,\perp}^\dagger \succeq I_{\cK}$. Then:
+\begin{enumerate}
+  \item \emph{(Stinespring UCP Realization.)} $W^\dagger W = I_{\cF(\cK)}$, so $\Phi_{H_s} : B(\cH) \to B(\cF(\cK))$ is a unital completely positive linear map depending solely on $H_{s,\perp}$. For every $T \in B(\cH)$ and $w \in \C$ with $\ImPart(wI - T) \succeq \eta I > 0$,
+  \begin{equation}
+  \label{eq:thmA_resolvent}
+    m_{S,T}(w) \;=\; \Big\langle \Omega,\; \big(w I - \Phi_{H_s}(T)\big)^{-1} \Omega \Big\rangle.
+  \end{equation}
+  In particular, for every $T \in B(\cH)_{\sa}$, the selected-root measure $\nu_{S,T}$ equals the vacuum spectral law $\operatorname{Law}_\Omega(\Phi_{H_s}(T))$.
+  \item \emph{($(D+1)$D Nonreversible-to-Normal Unit-Damping Realization.)} For any $D \ge 1$, any bounded self-adjoint $A$ with $Ae_0 = 0$, and any bounded self-adjoint $V_1, \dots, V_D$ obeying $\|\sum_{j=1}^D \hat{n}_j V_j\|_{\op} \le 1$ ($\forall \hat{n} \in S^{D-1}$), set $\widehat{A} := \Phi_{H_s}(A)$, $\widehat{V}_j := \Phi_{H_s}(V_j)$, and $\widehat{H} := (I - P_\Omega) + i\widehat{A}$. Then:
+  \begin{itemize}
+    \item $\widehat{A}\Omega = 0$ and $\widehat{A} = 0 \oplus \bigoplus_{n\ge 1} I^{\otimes(n-1)} \otimes J A_\perp J$, so the \emph{damping operator} $\widehat{H}$ is strictly normal ($\widehat{H}_\perp \widehat{H}_\perp^\dagger = \widehat{H}_\perp^\dagger \widehat{H}_\perp$) with uniform unit damping $\RePart\widehat{H}_\perp = I_\perp$ (the full pencil $\vec{k}\cdot\widehat{\vec{V}} - i\widehat{H}$ is generally nonnormal);
+    \item $\|\sum_{j=1}^D \hat{n}_j \widehat{V}_j\|_{\op} \le 1$ for all $\hat{n} \in S^{D-1}$;
+    \item under any antilinear conjugation making $H_s, V_j$ real and $iA$ real skew-adjoint, $\widehat{V}_j$ is real symmetric and $\widehat{H}$ is real normal; when $A = 0$, $\widehat{A} = 0$ (exact $(D+1)$D reversible-to-RTA realization on $\cT_+^{(D)}$, preserving the operator-system norm bounds without requiring a commuting unitary dilation);
+    \item on $\cT_+^{(D)}$, $\langle\Omega, (wI - \widehat{A} - \vec{k}\cdot\widehat{\vec{V}})^{-1}\Omega\rangle = m_{S, A + \vec{k}\cdot\vec{V}}(w)$, so the hydrodynamic germs at $\vec{k} = 0$ match identically to all orders ($K = \infty$). Moreover, because $1 - \partial_\lambda f_{w,T}(\lambda_*) \neq 0$, a simple hydrodynamic root of the original Schur equation $f_{w,T}(i) = i$ corresponds to a simple zero of $F(w, \vec{k}) := 1 - i\langle\Omega, (wI - \widehat{A} - \vec{k}\cdot\widehat{\vec{V}})^{-1}\Omega\rangle$.
+  \end{itemize}
+  \item \emph{(Finite-Depth Mixed Moments \& Hydrodynamic Taylor Accuracy.)} With $P_{\le d}$ the projection onto $\cF_{\le d}(\cK) := \C\Omega \oplus \bigoplus_{n=1}^d \cK^{\otimes n}$ and $\Phi_{H_s, d}(T) := P_{\le d} \Phi_{H_s}(T) P_{\le d}$,
+  \begin{equation}
+  \label{eq:thmA_moments}
+    \langle \Omega,\; \Phi_{H_s, d}(T_1)\cdots \Phi_{H_s, d}(T_j)\,\Omega\rangle \;=\; \langle \Omega,\; \Phi_{H_s}(T_1)\cdots \Phi_{H_s}(T_j)\,\Omega\rangle \qquad (\forall j \le 2d + 1).
+  \end{equation}
+  Because $\widehat{A}$ preserves particle number, the truncated hydrodynamic branch $\omega_h^{(d)}(\vec{k})$ matches $\omega_h(\vec{k})$ through order $2d+1$: $\omega_h^{(d)}(\vec{k}) - \omega_h(\vec{k}) = O(\|\vec{k}\|^{2d+2})$ near $\vec{k} = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By~\eqref{eq:W_def} and $J^2 + L^2 = I_{\cK}$, the two summands of $W(\xi\otimes x)$ lie in orthogonal subspaces $\cF(\cK)\otimes\C e_0$ and $\cF(\cK)\otimes\cK$ with squared norms $\|\xi\|^2(\|Lx\|^2 + \|Jx\|^2) = \|\xi\|^2\|x\|^2$, so $W^\dagger W = I_{\cF(\cK)}$ and $\Phi_{H_s}$ is UCP by Stinespring's theorem~\cite{Stinespring:1955}. Unital positivity gives $\ImPart(wI - \Phi_{H_s}(T)) \succeq \eta I$, so $m(w) := \langle\Omega, (wI - \Phi_{H_s}(T))^{-1}\Omega\rangle \in \C^-$ and $\lambda := m(w)^{-1} \in \C^+$ are well-defined. Splitting $\cF(\cK) = \C\Omega \oplus \cK \oplus (\cK \otimes \cF_+(\cK))$, the self-similar tail of~\eqref{eq:Phi_jacobi} yields the vacuum Schur complement $\lambda = w - a - c J G(w) J b$, where the compressed first-level tail resolvent $G(w) \in B(\cK)$ obeys the operator-valued Dyson equation (cf.~\cite{Helton:2007})
+\begin{align*}
+  G(w)^{-1} &\;=\; w I - a L^2 - J C J - L^2\big(c J G(w) J b\big) \\
+            &\;=\; w I - a L^2 - J C J - L^2(w - a - \lambda) \;=\; J(wI - C)J + \lambda L^2.
+\end{align*}
+Thus $G(w) = \mathcal{G}(\lambda, w; T)^{-1}$ and $\lambda = f_{w,T}(\lambda)$, whence $m(w) = \lambda_*^{-1} = m_{S,T}(w)$ by Definition~\ref{def:selected_root}.
+
+(2) Since $Ae_0 = 0$, $a = 0, b = 0, c = 0$ in~\eqref{eq:Phi_jacobi}, so $\widehat{A} = 0 \oplus \bigoplus_{n\ge 1} I^{\otimes(n-1)}\otimes J A_\perp J$ commutes with $P_\Omega$, making $\widehat{H}$ strictly normal with $\RePart\widehat{H}_\perp = I_\perp$. Unital positivity preserves $-I \preceq \sum_j \hat{n}_j V_j \preceq I$, giving $\|\sum_j \hat{n}_j \widehat{V}_j\|_{\op} \le 1$, and functional calculus respects antilinear conjugations. For multiplicity correspondence: differentiating $\lambda_*(w) = f_{w,T}(\lambda_*(w))$ at a root $\lambda_*(w_0) = i$ gives $\partial_w\lambda_*(w_0) = \partial_w f_{w,T}(i) / (1 - \partial_\lambda f_{w,T}(i))$, and $1 - \partial_\lambda f_{w,T}(i) \neq 0$ by $|f'_{w,T}(i)| < 1$; since $F(w) = 1 - i\lambda_*(w)^{-1}$, $\partial_w F(w_0) = i\lambda_*(w_0)^{-2}\partial_w\lambda_*(w_0) \neq 0 \iff \partial_w(f_{w,T}(i) - i)|_{w=w_0} \neq 0$.
+
+(3) Since $\Phi_{H_s}(T)$ changes particle number by at most $\pm 1$, any vacuum-to-vacuum path reaching level $d+1$ requires at least $2(d+1)$ steps, proving~\eqref{eq:thmA_moments}. Because $\widehat{A}$ is level-preserving, excursions above level $d$ require at least $2d+2$ velocity insertions, giving $\omega_h^{(d)}(\vec{k}) - \omega_h(\vec{k}) = O(\|\vec{k}\|^{2d+2})$.
+\end{proof}
+
+\begin{remark}[Exact Correspondence with Anshelevich's Free-Meixner Fock Space and Anshelevich--Mashburn]
+\label{rem:anshelevich_mashburn}
+The anisotropic depth-two operator template in~\eqref{eq:Phi_jacobi} has a direct precedent in Anshelevich's free-Meixner Fock space~\cite[\S 2.3, Construction~II]{Anshelevich:2007} (and its scalar-weight specialization in Construction~2 of Anshelevich--Mashburn~\cite{AnshelevichMashburn:2024b}; see also~\cite{AnshelevichMashburn:2024a}). In~\cite[\S 2.3]{Anshelevich:2007}, a two-leg interaction $C_{\mathrm{AM}}$ with $I + C_{\mathrm{AM}} \succeq 0$ defines a weighted Fock inner product with level-$n$ metric $K_n$. Setting $I + C_{\mathrm{AM}} := I \otimes L^2$ (after reversing tensor order) yields $K_n = I \otimes (L^2)^{\otimes(n-1)}$. Whenever $L$ is invertible, normalizing the weighted Fock space to the unweighted full Fock space via $U_n := I \otimes L^{\otimes(n-1)}$ followed by tensor reversal maps the weighted left creation by $Jb$, weighted annihilation, and first-leg gauge term $J(C - aI)J$ directly onto $r(Jb)R$, $R^\dagger r(Jc)^\dagger$, and $aI + J(C - aI)J = JCJ + aL^2$, reproducing~\eqref{eq:Phi_jacobi} identically (and reducing at isotropic $H_{s,\perp} = h I_{\cK}$ to $\Phi_{hI}(T) = a I + h^{-1} U X(T - aI, h - 1) U^\dagger$ in the notation of~\cite{AnshelevichMashburn:2024b}). When $L$ is singular (i.e., $1 \in \spec_p(H_{s,\perp})$), the weighted-space quotient of~\cite{Anshelevich:2007} differs from the unquotiented (possibly nonminimal) full Fock space $\cF(\cK)$ used here. Beyond this operator template, our new contributions are: (i)~the explicit damping-selected UCP Stinespring assignment~\eqref{eq:W_def}--\eqref{eq:Phi_def} handling arbitrary (including unbounded) symmetric damping $H_{s,\perp} \succeq I_{\cK}$ and simultaneous selected-root realization across $\cT_+^{(D)}$ without invoking abstract operator-valued free convolution powers~\cite{AnshelevichBelinschiFevrierNica:2013,Shlyakhtenko:2011,CharlesworthJekel:2026}; (ii)~the sharp rank-two obstruction (Theorem~B); and (iii)~the nonnormal two-sided localization criterion (Theorem~D).
+\end{remark}
+
+\section{Theorem B: Sharp Rank-Two Linear-Lift Obstruction}
+\label{sec:thmB}
+
+Theorem~A relies critically on $\rank S_+ = 1$. At $\rank S_+ = 2$, even without complete positivity, no universal linear resolvent lift can simultaneously reproduce both selected root functions on $\mathrm{Herm}(3)$.
+
+\begin{theorem}[Theorem~B: Sharp Rank-Two Linear-Lift Obstruction]
+\label{thm:B}
+Let $S = \diag(1, 1, -\delta)$ with $\delta > 0$. There exists \emph{no} Hilbert space $\widehat{\cH}$, \emph{no} fixed rank-2 orthogonal projection $\widehat{P} \in B(\widehat{\cH})$, and \emph{no} real-linear Hermiticity-preserving map $\Phi : \mathrm{Herm}(3) \to B(\widehat{\cH})_{\sa}$ (even without positivity or unitality) such that for every $T \in \mathrm{Herm}(3)$ and every $w \in \C^+$, the two $\C^-$-selected eigenvalues of $S(wI - T)^{-1}$ coincide (as a multiset) with the two eigenvalues of $\widehat{P}(wI - \Phi(T))^{-1}\widehat{P}|_{\widehat{P}\widehat{\cH}}$. Conversely, at $\delta = 0$, $\Phi(T) = T$ with $\widehat{P} = \diag(1, 1, 0)$ satisfies the property identically.
+\end{theorem}
+
+\begin{proof}
+Write $T = \begin{psmallmatrix} C & b \\ b^\dagger & t \end{psmallmatrix} \in \mathrm{Herm}(3)$ ($C \in \mathrm{Herm}(2)$, $b \in \C^2$, $t \in \R$) and set $q := 1 + \delta > 1$. Suppose such $(\widehat{P}, \Phi)$ exists, and decompose $\Phi(T) = \begin{psmallmatrix} X(T) & Y(T)^\dagger \\ Y(T) & Z(T) \end{psmallmatrix}$ relative to $\widehat{P}\widehat{\cH} \oplus (I-\widehat{P})\widehat{\cH}$, with $X, Y, Z$ real-linear in $T$. Parametrizing the two selected roots for large $|w|$ ($w \in \C^+$) by $m_j(w) = (w - \mu_j(w))^{-1}$, eliminating the third channel in $\det(wI - T - m^{-1}S) = 0$ gives
+\begin{equation}
+\label{eq:rank2_orig}
+  \det\!\left[\mu I_2 - C - \frac{b b^\dagger}{q w - t - \delta\mu}\right] \;=\; 0,
+\end{equation}
+while the Schur complement of $\widehat{P}(wI - \Phi(T))^{-1}\widehat{P}$ gives
+\begin{equation}
+\label{eq:rank2_lift}
+  \det\!\left[\mu I_2 - X(T) - Y(T)^\dagger (wI - Z(T))^{-1} Y(T)\right] \;=\; 0.
+\end{equation}
+Letting $w \to i\infty$ yields $\spec(X(T)) = \spec(C)$ as multisets; setting $C = 0$ forces $X(T) = 0$ (since $X(T)$ is Hermitian), so $X$ depends only on $C$. Setting $b = 0$ makes the roots of~\eqref{eq:rank2_orig} constant ($\spec(C)$), while tracing~\eqref{eq:rank2_lift} gives $\sum_j \mu_j(w) = \Tr X(T) + w^{-1}\Tr(Y(T)^\dagger Y(T)) + O(w^{-2})$, forcing $Y(T) = 0$ whenever $b = 0$; hence $Y$ depends only on $b$.
+
+Next set $C = 0, t = 0$ with $b \neq 0$. Equation~\eqref{eq:rank2_orig} has $\mu_1 \equiv 0$ and $\mu_2 = \|b\|^2/(qw) + O(w^{-2})$, forcing $Y(b)^\dagger Y(b) = p\, u u^\dagger$ ($p = \|b\|^2/q > 0$) for a unit vector $u \in \C^2$. Thus $\rank Y(b) = 1$, so $Y(b)^\dagger (wI - Z(T))^{-1} Y(b) = f_T(w)\, u u^\dagger$ for a single scalar function $f_T(w)$.
+
+Finally, fix $b \neq 0$ and choose $C \in \mathrm{Herm}(2)$ with distinct eigenvalues such that $v := b/\|b\|$ has nonzero overlap with both eigenvectors of $C$. Comparing $O(w^{-1})$ eigenvalue shifts of~\eqref{eq:rank2_orig} and~\eqref{eq:rank2_lift} equates the spectral weights of $u$ relative to $X(C)$ with those of $v$ relative to $C$, so $(X(C), u u^\dagger)$ and $(C, v v^\dagger)$ are unitarily equivalent. With $P(\mu) := \det(\mu I - C)$ and $Q(\mu) := v^\dagger \adj(\mu I - C) v$,~\eqref{eq:rank2_lift} reads $P(\mu) - f_T(w) Q(\mu) = 0$ while~\eqref{eq:rank2_orig} reads $P(\mu) - \frac{\|b\|^2}{qw - t - \delta\mu} Q(\mu) = 0$. For large $|w|$, the two roots $\mu_1(w) \neq \mu_2(w)$ satisfy $Q(\mu_j) \neq 0$, forcing
+\[
+  f_T(w) \;=\; \frac{\|b\|^2}{q w - t - \delta\mu_1(w)} \;=\; \frac{\|b\|^2}{q w - t - \delta\mu_2(w)} \quad\Longrightarrow\quad \delta(\mu_1(w) - \mu_2(w)) \;=\; 0,
+\]
+contradicting $\delta > 0$ and $\mu_1 \neq \mu_2$. At $\delta = 0$, $S = \widehat{P}$ is a projection and $\Phi(T) = T$ succeeds trivially.
+\end{proof}
+
+\begin{remark}[Scope of Theorem~B]
+Theorem~B rules out a universal real-linear Hermiticity-preserving resolvent lift on all of $\mathrm{Herm}(3)$ matching both individual selected root functions on $\C^+$. It does not exclude nonlinear lifts, pencil-dependent constructions, restricted families where $\widehat{P}T\widehat{P}$ is scalar, or scalar trace-only lifts of the Dinh--Le--Vuong sum $m_1(w) + m_2(w)$.
+\end{remark}
+
+\section{Theorem C: Tube Stability, Picard Convergence, and Supremum Reduction}
+\label{sec:thmC}
+
+Specializing to $D = 1$ ($k \in \C$, $\gamma_{\min} = 1$), we distinguish three convergence radii of an admissible causal pencil $(V, H)$ with hydrodynamic diffusivity $\Diff_{\mathrm{hydro}} = \langle u, H_\perp^{-1} u\rangle$ (real and positive for real pencils with $u \neq 0$):
+\begin{itemize}
+  \item $R_{\mathrm{Taylor}}(V, H)$: radius of convergence of the hydrodynamic Taylor germ $\omega_h(k)$ at $k = 0$;
+  \item $R_{\mathrm{phys}}(V, H)$: largest $R > 0$ such that $\omega_h(k)$ continues analytically on $\{|k| < R\}$ as an \emph{isolated, algebraically simple} discrete eigenvalue $\omega_h(k) \in \spec_{\disc}(kV - iH)$;
+  \item $R_{\mathrm{tube}}(V, H) := \sup\{R \le R_{\mathrm{phys}}(V, H) : \ImPart\omega_h(k) > -1 + |\ImPart k| \;\;\forall |k| \le R\}$.
+\end{itemize}
+(Note that~\cite{Hydrohedron:2026} defines a broader spectral-membership radius $R_{\mathrm{spec}}$ via continued membership $\omega_h(k) \in \spec(kV - iH)$ rather than isolated algebraic simplicity. In infinite dimension, a branch may enter continuous or embedded spectrum without leaving $\spec$, so in general $R_{\mathrm{phys}} \le R_{\mathrm{spec}}$; here $R_{\mathrm{phys}}$ always denotes the isolated-simple-pole radius.)
+
+\begin{lemma}[Rank-One Tube No-Invisible-Collision Lemma]
+\label{lem:no_invisible}
+Let $B_d(k) := \widehat{A}_d + k\widehat{V}_d$ and $G_d(w, k) := wI - B_d(k)$ on $\cF_{\le d}(\cK)$ (or at $d = \infty$). For every $(w, k) \in \cT_+^{(1)}$, $G_d(w, k)$ is boundedly invertible with $\|G_d(w, k)^{-1}\|_{\op} \le (\ImPart w - |\ImPart k|)^{-1}$, and
+\begin{equation}
+\label{eq:weinstein}
+  w \in \spec\big(B_d(k) + i P_\Omega\big) \;\Longleftrightarrow\; F_d(w, k) \;:=\; 1 - i\big\langle\Omega, G_d(w, k)^{-1}\Omega\big\rangle \;=\; 0,
+\end{equation}
+with algebraic multiplicity equal to the order of the scalar zero of $F_d(\cdot, k)$. No eigenvector orthogonal to $\Omega$ can exist in $\cT_+^{(1)}$.
+\end{lemma}
+
+\begin{proof}
+Since $\widehat{A}_d, \widehat{V}_d$ are self-adjoint and $\|\widehat{V}_d\|_{\op} \le 1$, $\ImPart G_d(w, k) \succeq (\ImPart w - |\ImPart k|)I \succ 0$, giving invertibility and the resolvent bound. Factoring $wI - B_d(k) - iP_\Omega = G_d(w, k)[I - i G_d(w, k)^{-1} P_\Omega]$ yields the Sherman--Morrison resolvent $(wI - B_d(k) - iP_\Omega)^{-1} = G_d^{-1} + i F_d(w,k)^{-1} G_d^{-1} P_\Omega G_d^{-1}$ (and $\det(wI - B_d(k) - iP_\Omega) = \det G_d(w, k)\cdot F_d(w, k)$ in finite dimension), proving~\eqref{eq:weinstein} and multiplicity equality. Any eigenvector $x \perp \Omega$ satisfies $G_d(w, k) x = 0 \Rightarrow x = 0$.
+\end{proof}
+
+\begin{theorem}[Theorem~C: Tube-Preserving Normal Approximation \& Supremum Reduction]
+\label{thm:C}
+Let $(V, H)$ be an admissible coercive causal pencil ($\gamma_{\min} = 1$) on $\cH = \C e_0 \oplus \cK$.
+\begin{enumerate}
+  \item \emph{(Picard-Iterate Compact-Uniform Geometric Convergence.)} For every $(w, k) \in \cT_+^{(1)}$ and $d \ge 0$, the truncated vacuum resolvent $G_\Omega^{(d)}(w, k) := \langle\Omega, G_d(w, k)^{-1}\Omega\rangle$ equals the $d$-th Picard iterate $F_{w, T(k)}^{\circ d}((w - t_{00})^{-1})$ of the strict holomorphic self-map $F_{w, T(k)} : \C^- \to \C^-$ of Definition~\ref{def:selected_root}. On every compact $K \subset \cT_+^{(1)}$, there exists a uniform hyperbolic contraction constant $q_K \in (0, 1)$ and $C_K < \infty$ such that $\sup_{(w,k)\in K} |F_d(w, k) - F(w, k)| \le C_K q_K^d$.
+  \item \emph{(Tube-Preserving Approximation.)} For any $r < R_{\mathrm{tube}}(V, H)$, \emph{for all sufficiently large $d$}, the truncated operators $(\widehat{V}_d, \widehat{H}_d)$ admit unique isolated simple hydrodynamic branches $\omega_h^{(d)}(k)$ on $\{|k| \le r\}$ converging uniformly to $\omega_h(k)$, so
+  \begin{equation}
+  \label{eq:liminf_tube}
+    \liminf_{d\to\infty} R_{\mathrm{phys}}(\widehat{V}_d, \widehat{H}_d) \;\ge\; \liminf_{d\to\infty} R_{\mathrm{tube}}(\widehat{V}_d, \widehat{H}_d) \;\ge\; R_{\mathrm{tube}}(V, H).
+  \end{equation}
+  When $\dim\cK = \infty$, compressing $(\widehat{V}, \widehat{H})$ by any net of finite-rank orthogonal projections $Q_\alpha \to I$ containing $\Omega$ (chosen conjugation-invariant in the real case) yields finite-dimensional unit-damping normal pencils $(\widehat{V}_\alpha, \widehat{H}_\alpha)$ obeying
+  \[
+    \liminf_\alpha R_{\mathrm{tube}}(\widehat{V}_\alpha, \widehat{H}_\alpha)\RePart\Diff_{\mathrm{hydro},\alpha} \;\ge\; R_{\mathrm{tube}}(V, H)\RePart\Diff_{\mathrm{hydro}}.
+  \]
+  \item \emph{(Tube Supremum Reduction.)} Writing $\cC$ for all admissible coercive real pencils and $\cU$ for unit-damping real-normal pencils,
+  \begin{equation}
+  \label{eq:sup_collapse}
+    \sup_{\cC} R_{\mathrm{tube}}\Diff_{\mathrm{hydro}} \;=\; \sup_{\cU} R_{\mathrm{tube}}\Diff_{\mathrm{hydro}} \;\le\; \sup_{\substack{\text{fin-dim unit-damping}\\ \text{real-normal}}} R_{\mathrm{phys}}\Diff_{\mathrm{hydro}}.
+  \end{equation}
+  In particular, if $\sup_{\text{fin-dim normal}} R_{\mathrm{phys}}\Diff_{\mathrm{hydro}} \le \frac{8}{3\pi}$, then any real pencil with $R_{\mathrm{phys}}\Diff_{\mathrm{hydro}} > \frac{8}{3\pi}$ satisfies $R_{\mathrm{tube}}/R_{\mathrm{phys}} \le \frac{8/(3\pi)}{R_{\mathrm{phys}}\Diff_{\mathrm{hydro}}} < 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) At $d = 0$, $G_\Omega^{(0)}(w, k) = (w - t_{00})^{-1}$; inductive Schur complementation across levels $n = 0, \dots, d$ gives $G_\Omega^{(d)} = F_{w,T(k)}(G_\Omega^{(d-1)}) = F_{w,T(k)}^{\circ d}((w-t_{00})^{-1})$. On any compact $K \subset \cT_+^{(1)}$, the images $F_{w,T(k)}(\C^-)$ lie in a common compact subset of $\C^-$, so the Poincaré hyperbolic metric contracts by a uniform factor $q_K < 1$ across $K$, yielding $\sup_K |F_d - F| \le C_K q_K^d$.
+
+(2) Fix $r < R_{\mathrm{tube}}(V, H)$. On the compact graph $\Gamma_r = \{(\omega_h(k)+i, k) : |k| \le r\} \subset \cT_+^{(1)}$, simplicity of $\omega_h(k)$ and Theorem~A(2)'s multiplicity correspondence ($1 - \partial_\lambda f_{w,T}(i) \neq 0$) give $\min_{|k|\le r} |\partial_w F(w_h(k), k)| > 0$. Choosing $\rho > 0$ so that $\{|w - w_h(k)| \le \rho\} \times \{|k| \le r\} \subset \cT_+^{(1)}$ contains $w_h(k)$ as the unique zero of $F(\cdot, k)$ with uniform boundary lower bound, (1) yields $|F_d - F| < |F|$ on all boundary circles for all sufficiently large $d$. Rouch\'e's theorem and Lemma~\ref{lem:no_invisible} then give a unique isolated simple eigenvalue $\omega_h^{(d)}(k)$ inside $|w - w_h(k)| < \rho$ for all $|k| \le r$, proving~\eqref{eq:liminf_tube}. For $\dim\cK = \infty$, choosing conjugation-invariant finite-rank projections $Q_\alpha \to I$ with $Q_\alpha\Omega = \Omega$ (preserving reality when $(V,H)$ is real) gives $\widehat{T}_\alpha(k) := Q_\alpha(\widehat{A} + k\widehat{V})Q_\alpha \to \widehat{T}(k)$ strongly on $\cF(\cK)$ while preserving $\widehat{A}_\alpha\Omega = 0$. On every compact $K \subset \cT_+^{(1)}$ with $\delta_K := \inf_K (\ImPart w - \|\ImPart k\|) > 0$, the \emph{unperturbed} resolvents satisfy the uniform bound $\|(wI - \widehat{T}_\alpha(k))^{-1}\| \le \delta_K^{-1}$. By the resolvent identity, $(wI - \widehat{T}_\alpha(k))^{-1}\Omega \to (wI - \widehat{T}(k))^{-1}\Omega$ pointwise on $\cT_+^{(1)}$; moreover, the vacuum matrix elements $G_{\Omega,\alpha}(w,k) := \langle\Omega, (wI - \widehat{T}_\alpha(k))^{-1}\Omega\rangle$ and their first derivatives are uniformly bounded on $K$ (since $\|\partial_w G_{\Omega,\alpha}\| \le \delta_K^{-2}$ and $\|\nabla_k G_{\Omega,\alpha}\| \le \delta_K^{-2}$), so equicontinuity and a finite $\varepsilon$-net cover of $K$ yield uniform convergence $F_\alpha(w,k) = 1 - i G_{\Omega,\alpha}(w,k) \to F(w,k)$ along the net on every compact $K \subset \cT_+^{(1)}$, and the same uniform Rouch\'e argument completes the proof.
+
+(3) Theorem~A yields $\sup_{\cC} R_{\mathrm{tube}}\Diff_{\mathrm{hydro}} \le \sup_{\cU} R_{\mathrm{tube}}\Diff_{\mathrm{hydro}}$; reverse inequality is $\cU \subseteq \cC$; and (2) plus $R_{\mathrm{tube}} \le R_{\mathrm{phys}}$ gives~\eqref{eq:sup_collapse}.
+\end{proof}
+
+\section{Theorem D: Fock Localization--Delocalization Transition \& Essential Spectrum}
+\label{sec:thmD}
+
+Outside the forward tube $\cT_+^{(1)}$, the discrete-pole survival of $\omega_h(k)$ under \emph{this} Fock dilation $\Phi_{H_s}$ (which depends on the chosen reference damping scale $\gamma_0 \le \gamma_{\min}$) is governed by an exact operator block-$LDU$ factorization and finite-dimensional eigenvector localization parameters; we do not claim that every normal realization of a given hydrodynamic germ delocalizes at the same threshold.
+
+\begin{theorem}[Theorem~D: Fock Localization--Delocalization \& Essential-Spectrum Transition]
+\label{thm:D}
+Let $(V, H)$ be a finite-dimensional coercive causal pencil normalized by a chosen reference damping scale $0 < \gamma_0 \le \inf\spec(H_{s,\perp})$ so that $H_{s,\perp} \succeq I_{\cK}$ and $\Delta = H_{s,\perp} - I_{\cK} \succeq 0$, with Fock normal dilation $\widehat{M}(k) = k\widehat{V} - i\widehat{H} = B(k) - iI + iP_\Omega$ on $\cF(\cK)$. Let $\omega_h(k)$ be a simple hydrodynamic eigenvalue of $M(k)$ with $w = \omega_h(k) + i$, invertible nonconserved Schur block $Q(k) := wI - C(k) + i\Delta$ ($T(k) = A + kV = \begin{psmallmatrix} a & c \\ b & C \end{psmallmatrix}$), and right/left eigenvectors of $M(k)$ normalized as $(1, x_R(k))^\top$ and $(1, x_L(k))^\top$. Define the \emph{Fock localization parameters}
+\begin{equation}
+\label{eq:ell_def}
+  \ell_R(k) \;:=\; \|\Delta^{1/2} x_R(k)\|_2, \qquad \ell_L(k) \;:=\; \|\Delta^{1/2} x_L(k)\|_2.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item \emph{(Exact Block-$LDU$ Factorization \& Coherent Fock Eigenvectors.)} Setting $G := J Q(k) J$, $u := G^{-1} J b = J^{-1} x_R(k)$, $v^\dagger := c J G^{-1} = x_L(k)^\dagger J^{-1}$, $\cC_u := r(u)R$, $\cC_v := r(v)R$, and $\cD_G := 0 \oplus \bigoplus_{n\ge 1} I^{\otimes(n-1)}\otimes G$,
+  \begin{equation}
+  \label{eq:block_ldu}
+    w I - B(k) - i P_\Omega \;=\; (I - \cC_v^\dagger)\,\cD_G\,(I - \cC_u), \qquad r_{\mathrm{sp}}(\cC_u) = \ell_R(k), \quad r_{\mathrm{sp}}(\cC_v) = \ell_L(k).
+  \end{equation}
+  The formal right and left coherent states $\Psi_R(k) = \Omega + \sum_{n=1}^\infty (\Delta^{1/2} x_R)^{\otimes(n-1)} \otimes (H_{s,\perp}^{1/2} x_R)$ and $\Psi_L(k) = \Omega + \sum_{n=1}^\infty (\Delta^{1/2} x_L)^{\otimes(n-1)} \otimes (H_{s,\perp}^{1/2} x_L)$ satisfy $(B(k) + iP_\Omega)\Psi_R = w\Psi_R$ and $(B(k) + iP_\Omega)^\dagger \Psi_L = \overline{w}\Psi_L$ at every Fock level, with $\|\Psi_{R/L}\|^2 = 1 + \|J^{-1} x_{R/L}\|^2 \sum_{n=0}^\infty \ell_{R/L}(k)^{2n}$.
+  \item \emph{(Discrete Simplicity vs.\ Fredholm Essential Spectrum.)} Whenever $\max(\ell_R(k), \ell_L(k)) < 1$, $\omega_h(k)$ is an isolated, algebraically simple discrete eigenvalue of $\widehat{M}(k)$ with left--right pairing $\langle \Psi_L, \Psi_R\rangle = (1 + \langle x_L, x_R\rangle)/(1 - \langle Lv, Lu\rangle) \neq 0$. Whenever $\ell_R(k) = 1$, the normalized right truncations $\psi_N^R := \Psi_R^{[N]}/\|\Psi_R^{[N]}\|$ form a Weyl singular sequence for $\widehat{M}(k) - \omega_h(k)I$ ($\psi_N^R \rightharpoonup 0$, $\|(\widehat{M}(k) - \omega_h(k)I)\psi_N^R\| = O(N^{-1/2}) \to 0$); whenever $\ell_L(k) = 1$, the normalized left truncations $\psi_N^L := \Psi_L^{[N]}/\|\Psi_L^{[N]}\|$ form a Weyl singular sequence for the \emph{adjoint} $(\widehat{M}(k) - \omega_h(k)I)^\dagger$. In either case, $\widehat{M}(k) - \omega_h(k)I$ is non-Fredholm, so $\omega_h(k) \in \spec_{\ess}(\widehat{M}(k))$.
+  \item \emph{(Exact Real-Momentum Identity.)} For every real $k \in \R$ where the conserved component of the right eigenvector is nonzero,
+  \begin{equation}
+  \label{eq:real_k_id}
+    1 + \ImPart\omega_h(k) \;=\; \frac{1 - \ell_R(k)^2}{1 + \|x_R(k)\|_2^2},
+  \end{equation}
+  hence $\ImPart\omega_h(k) = -1 \iff \ell_R(k) = 1 \implies \omega_h(k) \in \spec_{\ess}(\widehat{M}(k))$.
+  \item \emph{(Borel--Carath\'eodory Finite-Depth Asymptotic Upper Bound.)} Every truncation $\widehat{M}_d(k)$ (and $\widehat{M}(k)$) obeys $-1 - |\ImPart k| \le \ImPart\omega \le |\ImPart k|$ on its spectrum. If the analytic continuation of $\omega_h$ satisfies $\ImPart\omega_h(k_0) < -1 - |\ImPart k_0|$ at some $k_0$ with $|k_0| < R_{\mathrm{Taylor}}(V, H)$, then
+  \begin{equation}
+  \label{eq:bc_bound}
+    \limsup_{d\to\infty} R_{\mathrm{phys}}(\widehat{V}_d, \widehat{H}_d) \;\le\; |k_0|.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Expanding $(I - \cC_v^\dagger)\cD_G(I - \cC_u) = \cD_G - \cD_G\cC_u - \cC_v^\dagger\cD_G + \cC_v^\dagger\cD_G\cC_u$ and using $G = w J^2 - JCJ + i L^2$, $Gu = Jb$, $v^\dagger G = cJ$, and $v^\dagger G u = c J G^{-1} J b = w - a - i$ reproduces every block of $wI - B(k) - iP_\Omega$ in~\eqref{eq:Phi_jacobi}. By induction on $m \ge 1$, the weighted right-shift powers satisfy $\cC_u^m \xi = (R\xi) \otimes (Lu)^{\otimes(m-1)} \otimes u$ for every $\xi \in \cF(\cK)$ (and analogously $\cC_v^m \xi = (R\xi) \otimes (Lv)^{\otimes(m-1)} \otimes v$). Since $\|R\|_{\op} = 1$, this yields $\|\cC_u^m\|_{\op} = \|u\|\|Lu\|^{m-1}$ and $\|\cC_v^m\|_{\op} = \|v\|\|Lv\|^{m-1}$, giving $r_{\mathrm{sp}}(\cC_u) = \|Lu\| = \ell_R(k)$ and $r_{\mathrm{sp}}(\cC_v) = \|Lv\| = \ell_L(k)$ (including the nilpotent case $Lu = 0$ or $Lv = 0$). Direct substitution gives $(I - \cC_u)\Psi_R = \Omega \in \ker\cD_G$ and $(I - \cC_v)\Psi_L = \Omega \in \ker\cD_G^\dagger$.
+
+(2) When $\max(\ell_R, \ell_L) < 1$, $(I - \cC_u)$ and $(I - \cC_v^\dagger)$ are boundedly invertible while $\cD_G$ is Fredholm of index $0$ with 1D kernel and cokernel $\C\Omega$, so $wI - B(k) - iP_\Omega$ is Fredholm of index $0$ with 1D kernel $\C\Psi_R$ and cokernel $\C\Psi_L$; simplicity of $\omega_h(k)$ gives $1 + \langle x_L, x_R\rangle \neq 0$, hence $\langle\Psi_L, \Psi_R\rangle \neq 0$ and algebraic simplicity. When $\ell_R(k) = 1$, $\|\Psi_R^{[N]}\|^2 = 1 + N\|u\|^2 \asymp N$, while $(B(k) + iP_\Omega - wI)\Psi_R^{[N]}$ vanishes on all interior levels $0 \le n < N$ and has $O(1)$ norm at levels $N, N+1$ (a nonnormal block-Fock counterpart of the tree-level critical-growth Weyl construction in~\cite[Thms.~1.4, 1.6, and~6.8]{AngelFriedmanHoory:2015}), yielding $\psi_N^R \rightharpoonup 0$ and $\|(\widehat{M}(k) - \omega_h(k)I)\psi_N^R\| = O(N^{-1/2}) \to 0$, so $\widehat{M}(k) - \omega_h(k)I$ is non-Fredholm. When $\ell_L(k) = 1$, the identical construction on $\Psi_L^{[N]}$ produces a Weyl singular sequence for $(\widehat{M}(k) - \omega_h(k)I)^\dagger$, proving non-Fredholmness of the adjoint and hence of $\widehat{M}(k) - \omega_h(k)I$. (Note that $\ell_R < 1, \ell_L = 1$ genuinely occurs: at $H = 0 \oplus \begin{psmallmatrix} 4 & 3 \\ -3 & 1 \end{psmallmatrix}$, $V = \frac{1}{\sqrt{5}}\begin{psmallmatrix} 0 & 2 & 1 \\ 2 & 0 & 0 \\ 1 & 0 & 0 \end{psmallmatrix}$, $k = i\sqrt{15}$, $\omega_h = 2i$, one has $\ell_R = \frac{1}{3}$ while $\ell_L = 1$, so $\Psi_R \in \cF(\cK)$ is square-summable and only $\psi_N^L$ is singular.)
+
+(3) For real $k$, $\ImPart M(k) = -H_s$, so taking the imaginary part of $\langle(1, x_R), M(k)(1, x_R)\rangle = \omega_h(k)(1 + \|x_R\|^2)$ yields $\ImPart\omega_h(k) = -\langle x_R, (I + \Delta)x_R\rangle / (1 + \|x_R\|^2)$, giving~\eqref{eq:real_k_id}.
+
+(4) Since $\ImPart\widehat{M}_d(k) = (\ImPart k)\widehat{V}_d - (I - P_\Omega)$ and $\|\widehat{V}_d\|_{\op} \le 1$, numerical-range bounds give $-1 - |\ImPart k| \le \ImPart\omega \le |\ImPart k|$ on $\spec(\widehat{M}_d(k))$. If $\limsup_d R_{\mathrm{phys}}(\widehat{V}_d, \widehat{H}_d) > |k_0|$, a subsequence of holomorphic branches $\omega_h^{(d_j)}$ is defined on a fixed disc strictly containing $k_0$ with uniformly bounded imaginary parts and $\omega_h^{(d_j)}(0) = 0$. By Borel--Carath\'eodory and Montel's theorem, a further subsequence converges locally uniformly to a holomorphic limit matching $\omega_h$ at all Taylor orders (Theorem~A(3)), contradicting $\ImPart\omega_h(k_0) < -1 - |\ImPart k_0|$.
+\end{proof}
+
+\begin{example}[Closed-Form Analytic Separation on an Active $2\times 2$ Model and Complex-$k$ Caution]
+\label{ex:analytic}
+(a) Consider the active $2\times 2$ reversible pencil $H_s = \diag(0, h)$ ($h \ge 2$), $A = 0$, $V = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$, normalized at reference scale $\gamma_0 = 1 \le h$ so that $\Delta = h - 1$ (note that appending a decoupled spectator of damping $1$ creates a trivial collision at $w = 0$, so we work directly on the active reducing subspace where $Q(k) = w + i(h-1)$ is invertible at $w = 0$). The hydrodynamic branch is $\omega_h(k) = -\frac{ih}{2} + \frac{i}{2}\sqrt{h^2 - 4k^2}$ with $R_{\mathrm{Taylor}} = \frac{h}{2}$. For $h > 2$, on real $k$ one has $\omega_h(k_*) = -i$ at $k_* = \sqrt{h - 1} < \frac{h}{2}$ (since $h^2 - 4(h-1) = (h-2)^2 > 0$), where $\ell_R(k_*) = 1$. On the complex disc $|k| < h/2$, the right eigenvector component satisfies $i x_R(k) = i\omega_h(k)/k = 2k/(h + \sqrt{h^2 - 4k^2})$, whose Maclaurin series has strictly nonnegative coefficients on the principal branch; hence $|x_R(k)| \le |x_R(|k|)|$ for all $|k| < h/2$, and by transpose symmetry $\ell_R(k) = \ell_L(k) = \sqrt{h-1}\,|x_R(k)| < 1$ throughout the open complex disc $\{|k| < k_*\}$. Thus for the infinite Fock dilation,
+\[
+  R_{\mathrm{phys}}(\widehat{V}, \widehat{H}) \;=\; \sqrt{h - 1} \;<\; \frac{h}{2} \;=\; R_{\mathrm{Taylor}}(\widehat{V}, \widehat{H}) \qquad (h > 2),
+\]
+with tangency at the $h = 2$ arcsine law ($1 = 1$, where the branch loses simplicity at the contact point $k_* = 1$ itself). (For $1 < h < 2$, $\omega_h(\sqrt{h-1}) = -i(h-1) \neq -i$, so Figure~\ref{fig:localization}(a) is restricted strictly to $h \ge 2$.)\\
+(b) For \emph{complex} $k$, $\ImPart\omega_h(k) < -1$ does \emph{not} imply $\omega_h(k) \in \spec_{\ess}(\widehat{M}(k))$: at $\Delta = 0$, $V = \begin{psmallmatrix} 0.9 & 0.1 \\ 0.1 & 0.9 \end{psmallmatrix}$, $k = -2i$ gives $\ImPart\omega_h(-2i) \approx -1.7615 < -1$ while $\omega_h(-2i)$ remains isolated from the essential spectral point $0.9(-2i) - i = -2.8i$. The first-contact threshold along a continuous simple branch with invertible Schur block is $\max(\ell_R, \ell_L) = 1$, not the horizontal line $\ImPart\omega = -1$ (we do not claim an exhaustive classification of the supercritical region $\max(\ell_R, \ell_L) > 1$).
+\end{example}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_fock_convergence.pdf}
+  \caption{(a) Theorem~C Picard-iterate geometric convergence of depth-$d$ real-normal Fock truncations ($d=1,\dots,7$, dims $3,\dots,255$) on $|k_s| = 0.4188$ for a well-conditioned nonnormal $3\times 3$ pencil ($\|V\|_2 = 0.9708$, maximum error over 32 sampled angles $3.02\times 10^{-2} \to 1.09\times 10^{-8}$). (b) Theorem~D right Weyl singular sequence residual $\|(B(k_*) + iP_\Omega - w_* I)\psi_N^R\|_2$ at $h = 4$, $k_* = \sqrt{3}$, $w_* = 0$ ($\omega_* = -i$), decaying as $C N^{-1/2}$ ($0.3235 \to 0.0419$ for $N = 10 \to 640$) compared against evaluating the same test vector at a shifted spectral parameter $w \neq w_*$ ($O(1)$ residual).}
+  \label{fig:convergence}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_localization_transition.pdf}
+  \caption{(a) Closed-form analytic separation $R_{\mathrm{phys}}(\widehat{V}, \widehat{H}) = \sqrt{h-1} < h/2 = R_{\mathrm{Taylor}}(\widehat{V}, \widehat{H})$ for $h > 2$, with $h = 2$ arcsine tangency (Example~\ref{ex:analytic}a). (b) Real-axis Fock localization curves $\ell_R(k) = \|\Delta^{1/2} x_R(k)\|_2$ for the certified rational $5\times 5$ ($W_5$) and dyadic $8\times 8$ ($N_8$) nonreversible witnesses, crossing $\ell_R = 1$ ($\omega_h \in \spec_{\ess}(\widehat{M})$) at $k_{\mathrm{real}}^*\Diff_{\mathrm{hydro}} = 0.06964$ and $0.10973$.}
+  \label{fig:localization}
+\end{figure}
+
+\section{Certified Localization Quantifications on Nonreversible Witnesses}
+\label{sec:witnesses}
+
+\begin{lemma}[Coercivity Normalization Scaling]
+\label{lem:scaling}
+Let $(V, H)$ be a coercive causal pencil with $\gamma_{\min} = \inf\spec(H_{s,\perp}) > 0$ and hydrodynamic diffusivity $\Diff_{\mathrm{hydro}} = \langle u, H_\perp^{-1} u\rangle$. Rescaling to unit coercivity $H' := H/\gamma_{\min}$ preserves dimensionless products ($k' = k/\gamma_{\min}$, $\widehat{\Diff}_{\mathrm{hydro}} := \gamma_{\min}\Diff_{\mathrm{hydro}}$, $R' = R/\gamma_{\min} \implies R'\widehat{\Diff}_{\mathrm{hydro}} = R\Diff_{\mathrm{hydro}}$). Applying Theorem~A to $(V, H')$ produces $(\widehat{V}, \widehat{H})$ with $\RePart\widehat{H}_\perp = I_\perp$ and the same hydrodynamic germ (Theorem~A(3)), so
+\begin{align*}
+  R_{\mathrm{Taylor}}(\widehat{V}, \widehat{H})\,\widehat{\Diff}_{\mathrm{hydro}} &\;=\; R_{\mathrm{Taylor}}(V, H)\,\Diff_{\mathrm{hydro}}, \\
+  R_{\mathrm{phys}}(\widehat{V}, \widehat{H})\,\widehat{\Diff}_{\mathrm{hydro}} &\;=\; \bigl(\gamma_{\min} R_{\mathrm{phys}}(\widehat{V}, \widehat{H})\bigr)\,\Diff_{\mathrm{hydro}}.
+\end{align*}
+\end{lemma}
+
+\begin{proposition}[Self-Contained Rational/Interval Certificate Reduction]
+\label{prop:cert}
+Let $(V, H)$ be an $N\times N$ real coercive causal pencil with $V = V^\top$, $\|V\|_2 \le 1$, $H e_0 = H^\top e_0 = 0$, $\gamma_{\min} = \inf\spec(\RePart H_\perp) > 0$, $\Diff = \langle u, H_\perp^{-1} u\rangle > 0$, and $\mathbb{Z}_2$-parity $P H P = H$, $P V P = -V$ ($P = \diag(+I_{n_E}, -I_{n_O})$). Introduce the scaled wavenumber $s := k\Diff$ and rotated frequency $z := i\Diff\omega$, so $\omega \in \spec(kV - iH) \iff z \in \spec(\Diff H + i s V)$ and $\ImPart\omega = -\gamma_{\min} \iff 1 - \RePart z/(\gamma_{\min}\Diff) = 0$.
+\begin{enumerate}
+  \item \emph{(Discriminant lower bound.)} Under $\mathbb{Z}_2$-parity, $\det(H + i k V - \lambda I) = \det(B(k^2) - \lambda I)$ where $B(t)$ has entries linear in $t = k^2$ on the $(n_E, n_O)$ off-diagonal block and constant elsewhere; its Sylvester discriminant $\mathcal{D}(t) := \operatorname{Disc}_\lambda \det(B(t) - \lambda I) \in \Q[t]$ has degree $\le (2N-1)\min(n_E, n_O)$. Hence $R_{\mathrm{Taylor}}(V,H)\Diff \ge R_{\mathrm{disc}}\Diff := \min\{|t_*|^{1/2}\Diff : \mathcal{D}(t_*) = 0\}$.
+  \item \emph{(Real-axis delocalization upper bound.)} Fix $r_{\mathrm{iso}} > 0$ and $0 < s_{\mathrm{lo}} < s_{\mathrm{hi}}$. Suppose that: (a)~at $s = 0$, $\Diff H$ has a unique eigenvalue inside $|z| < r_{\mathrm{iso}}$ and $N-1$ outside; (b)~on a finite cover of $\{|z| = r_{\mathrm{iso}}\} \times [0, s_{\mathrm{hi}}]$ by cells centered at $(z_q, s_j)$ of radii $(\delta_z, \delta_s)$, $A_{q,j} := \Diff H + i s_j V - z_q I$ is invertible with $\|A_{q,j}^{-1}\|_F \delta_z + \|A_{q,j}^{-1} V\|_F \delta_s < 1$; (c)~the nonconserved $(N-1)\times(N-1)$ minor $\det((\Diff H + i s V - z I)_\perp)$ is nonzero on $\{|z| \le r_{\mathrm{iso}}\}\times[0, s_{\mathrm{hi}}]$; and (d)~the unique eigenvalue $z_h(s)$ inside $|z| < r_{\mathrm{iso}}$ satisfies $1 - \RePart z_h(s_{\mathrm{lo}})/(\gamma_{\min}\Diff) > 0 > 1 - \RePart z_h(s_{\mathrm{hi}})/(\gamma_{\min}\Diff)$. Then by Rouch\'e's theorem and the intermediate value theorem, $\omega_h(s/\Diff) = -i z_h(s)/\Diff$ stays simple with nonzero conserved eigenvector component across $[0, s_{\mathrm{hi}}]$ and crosses $\ImPart\omega_h = -\gamma_{\min}$ at some $k_{\mathrm{real}}^*\Diff \in (s_{\mathrm{lo}}, s_{\mathrm{hi}})$, certifying $R_{\mathrm{phys}}(\widehat{V},\widehat{H})\widehat{\Diff}_{\mathrm{hydro}} \le s_{\mathrm{hi}}$ and $\limsup_{d\to\infty} R_{\mathrm{phys}}(\widehat{V}_d,\widehat{H}_d)\widehat{\Diff}_{\mathrm{hydro}} \le s_{\mathrm{hi}}$ via Lemma~\ref{lem:scaling} and Theorem~D(3)--(4).
+\end{enumerate}
+\end{proposition}
+
+To illustrate Theorems~A and~D quantitatively on genuinely nonnormal, oscillatory causal pencils, we apply Lemma~\ref{lem:scaling}, Proposition~\ref{prop:cert}, and $\Phi_{H_s}$ to two portable exact rational $\mathbb{Z}_2$-symmetric witnesses bundled directly as integer numerator/denominator matrix entries in \texttt{data/witnesses\_exact.json}:
+\begin{enumerate}
+  \item \emph{Exact rational $5\times 5$ witness $W_5$:} the rational pencil $(V_*, H_*)$ of~\cite[Thm.~6.3]{Hydrohedron:2026} with exact $\gamma_{\min} = \frac{1}{625}$ and exact $\Diff_{\mathrm{hydro}} = \frac{25680625}{8450703} \approx 3.038874$ ($\widehat{\Diff}_{\mathrm{hydro}} = \gamma_{\min}\Diff_{\mathrm{hydro}} \approx 0.004862$);
+  \item \emph{Exact dyadic-rational $8\times 8$ witness $N_8$:} an explicit $8\times 8$ real nonreversible pencil shipped as exact dyadic rational matrices $(V_8, H_8)$ (with optimization angles retained separately as provenance) with $\gamma_{\min} \approx 0.013152$ and $\Diff_{\mathrm{hydro}} \approx 0.921185$ ($\widehat{\Diff}_{\mathrm{hydro}} \approx 0.012115$).
+\end{enumerate}
+For both witnesses, \texttt{scripts/verify.py} (Check~6) executes a self-contained exact-$\Q$ and 50-digit Arb (\texttt{python-flint 0.9.0}) certificate with zero numerical contraction tolerance and zero floating-point branch tracking:
+\begin{itemize}
+  \item exact rational verification of dimensions, symmetry $V = V^\top$, conservation $H e_0 = H^\top e_0 = 0$, $\mathbb{Z}_2$-parity ($P H P = H, P V P = -V$, justifying the reduced even characteristic polynomial), and contraction $\|V\|_2 \le 1$ over $\Q$ via \texttt{flint.fmpq\_mat} (exact diagonal PSD of $I - V^\top V$ for $W_5$; exact rational Sylvester strict PD of $I - V^\top V$ for $N_8$), plus 50-digit Arb coercivity $\gamma_{\min} > 0$ with strict separation of the minimum eigenvalue ball;
+  \item exact characteristic-polynomial discriminants $\mathcal{D}(t) \in \Q[t]$ (degree~8 for $W_5$, degree~27 for $N_8$): by the Sylvester resultant construction and the coefficient degrees of the parity-reduced characteristic polynomial $p(z, t)$, one has the exact degree bound $\deg_t \operatorname{Disc}_z p(z, t) \le (2N - 1)\min(n_E, n_O)$, so exact Lagrange interpolation on $(2N-1)\min(n_E, n_O)+1$ rational nodes recovers $\mathcal{D}(t)$ exactly (with two extra nodes checked as a regression guard), followed by 50-digit Arb \texttt{complex\_roots()} enclosing \emph{every} discriminant root directly against the exact printed 8-decimal rational targets in Table~\ref{tab:witnesses} (using directed outward rounding for serialized bounds);
+  \item wrapping-free 50-digit Arb Neumann--Rouch\'e branch isolation ($\|A_{\mathrm{mid}}^{-1}\|_F \delta_z + \|A_{\mathrm{mid}}^{-1}V\|_F \delta_s < 1$) on $|z| = r_{\mathrm{iso}} = 0.03$ across the entire real segment $s \in [0, k_{\mathrm{hi}}\Diff_{\mathrm{hydro}}]$ together with nonzero nonconserved Schur minor, followed by direct 50-digit Arb sign checks at the exact printed rational endpoints $k_{\mathrm{lo}}\Diff_{\mathrm{hydro}}$ and $k_{\mathrm{hi}}\Diff_{\mathrm{hydro}}$ (certifying rigorous upper bounds on $R_{\mathrm{phys}}(\widehat{V},\widehat{H})\widehat{\Diff}_{\mathrm{hydro}}$ and $\limsup_{d\to\infty} R_{\mathrm{phys}}(\widehat{V}_d,\widehat{H}_d)\widehat{\Diff}_{\mathrm{hydro}}$; excluding earlier complex-momentum delocalization would require controlling the full complex disc).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Witness & $\Diff_{\mathrm{hydro}}$ & $\widehat{\Diff}_{\mathrm{hydro}}$ & $\Q$-Poly/Arb $R_{\mathrm{disc}}\Diff_{\mathrm{hydro}}$ & Arb-50 $[k_{\mathrm{lo}}, k_{\mathrm{hi}}]\Diff_{\mathrm{hydro}}$ & Max NR & Min Minor \\
+\midrule
+$W_5$ ($5\times 5$, $\Q$) & $3.038874$ & $0.004862$ & $0.86571827$ & $[0.0696416638, 0.0696416652]$ & $\le 0.137$ & $\ge 12.61$ \\
+$N_8$ ($8\times 8$, dyadic) & $0.921185$ & $0.012115$ & $0.86276767$ & $[0.1097349804, 0.1097349826]$ & $\le 0.176$ & $\ge 454.0$ \\
+\bottomrule
+\end{tabular}
+\caption{Self-contained exact-$\Q$ and 50-digit Arb certificates for the Fock dilations of $W_5$ and $N_8$ (using Lemma~\ref{lem:scaling}, $R(\widehat{V},\widehat{H})\widehat{\Diff}_{\mathrm{hydro}} = (\gamma_{\min}R(\widehat{V},\widehat{H}))\Diff_{\mathrm{hydro}}$). Column~4 certifies $R_{\mathrm{Taylor}}(\widehat{V},\widehat{H})\widehat{\Diff}_{\mathrm{hydro}} \ge R_{\mathrm{disc}}\Diff_{\mathrm{hydro}}$; Column~5 certifies $R_{\mathrm{phys}}(\widehat{V},\widehat{H})\widehat{\Diff}_{\mathrm{hydro}} \le k_{\mathrm{hi}}\Diff_{\mathrm{hydro}}$ and $\limsup_{d\to\infty} R_{\mathrm{phys}}(\widehat{V}_d,\widehat{H}_d)\widehat{\Diff}_{\mathrm{hydro}} \le k_{\mathrm{hi}}\Diff_{\mathrm{hydro}}$ (Theorem~D(3)--(4)). Note that $k_{\mathrm{real}}^*\Diff_{\mathrm{hydro}} \approx \sqrt{\widehat{\Diff}_{\mathrm{hydro}}}$ reflects leading-order diffusion $\omega \approx -i\Diff_{\mathrm{hydro}} k^2$ reaching $-i\gamma_{\min}$ once all non-hydrodynamic rates are compressed to $\gamma_{\min}$ by the dilation.}
+\label{tab:witnesses}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig3_witness_localization.pdf}
+  \caption{Live-certified comparison from \texttt{scripts/verify.py} (Table~\ref{tab:witnesses}): exact-$\Q$ germ radius lower bounds $R_{\mathrm{disc}}\Diff_{\mathrm{hydro}}$ vs.\ 50-digit Arb upper bounds $k_{\mathrm{real}}^*\Diff_{\mathrm{hydro}}$ on $R_{\mathrm{phys}}(\widehat{V},\widehat{H})\widehat{\Diff}_{\mathrm{hydro}}$ and $\limsup_{d\to\infty} R_{\mathrm{phys}}(\widehat{V}_d,\widehat{H}_d)\widehat{\Diff}_{\mathrm{hydro}}$, alongside $\widehat{\Diff}_{\mathrm{hydro}} = \gamma_{\min}\Diff_{\mathrm{hydro}}$ on a log scale.}
+  \label{fig:witnesses}
+\end{figure}
+
+\paragraph{Verification Suite and Formal Support Scope.}
+In the companion artifact bundle, Check~6 of \texttt{scripts/verify.py} executes Proposition~\ref{prop:cert} over exact $\Q$ (\texttt{flint.fmpq\_mat}) and 50-digit Arb to certify Table~\ref{tab:witnesses}, while Checks~1--5 and~7 provide numerical and interval regression tests and \texttt{scripts/test\_verify\_negative.py} runs 33 end-to-end negative controls (acceptance tolerances, observed residuals, and mutation coverage are documented in \texttt{README.md}).
+
+A standalone, zero-Mathlib Lean~4 (\texttt{v4.36.0}) package in \texttt{lean/} (1,288~LOC, 62~public theorems, 26~headline and 173~audited declarations strictly within \texttt{[propext, Classical.choice, Quot.sound]}) provides \emph{supporting rational/algebraic identities} (tagged \texttt{supporting\_algebra} in \texttt{THEOREM\_MAP.json}). No functional-calculus construction of $H_{s,\perp}^{-1/2}$, full Fock-space Stinespring isometry, complete positivity, perturbation proof of Theorem~B, Picard/Rouch\'e convergence, or essential-spectrum proof is formalized in Lean; all analytic theorems are proved conventionally above.
+
+\paragraph{AI Assistance and Provenance Disclosure.}
+This work was produced through AI-assisted mathematical research under human direction, with automated multi-model adversarial refereeing and machine verification. AI systems (large language models) assisted with literature cross-checking, algebraic exploration, LaTeX drafting, Python/Arb certification code, and Lean~4 supporting algebra. All supporting algebraic identities (Lean~4) and computational certificates (exact-$\Q$ and 50-digit Arb in \texttt{scripts/verify.py}) were independently machine-checked; a complete line-by-line human proof audit has not yet been performed, and the authors take responsibility for addressing any reported errors.
+
+{\small
+\begin{thebibliography}{99}
+
+\bibitem{Hydrohedron:2026}
+Whetstone Math,
+``Realizable Hydrodynamic Dispersion Relations: Reversible-to-RTA Collapse, Nonreversible Coercive Envelopes, and a Certified Nonreversible Separation Witness,''
+\texttt{hexagon:2612.03782v1} (Dec.\ 2026).
+
+\bibitem{DinhLeVuong:2026}
+T.~H.~Dinh, C.~T.~Le, and T.~D.~Vuong,
+``Positive Planar Measures for Spectral Pinching and the Corrected BMV Conjecture,''
+\href{https://arxiv.org/abs/2610.31851}{arXiv:2610.31851 [math.FA]} (Oct.\ 2026).
+
+\bibitem{PaunescuRadulescuThom:2026}
+L.~P\u{a}unescu, F.~R\u{a}dulescu, and A.~Thom,
+``The Bessis Moussa Villani conjecture in finite von Neumann algebras,''
+\href{https://arxiv.org/abs/2611.23122}{arXiv:2611.23122 [math.OA]} (Nov.\ 2026).
+
+\bibitem{DinhHoLe:2026}
+T.~H.~Dinh, M.~T.~Ho, and C.~T.~Le,
+``The Corrected BMV Conjecture and Centrality in Finite von Neumann Algebras,''
+\href{https://arxiv.org/abs/2612.04952}{arXiv:2612.04952 [math.OA]} (Dec.\ 2026).
+
+\bibitem{Heinavaara:2025}
+O.~Hein\"avaara,
+``Tracial joint spectral measures,''
+\emph{Invent.\ Math.} \textbf{239} (2025) 505--526,
+\href{https://arxiv.org/abs/2310.03227}{arXiv:2310.03227 [math.FA]}.
+
+\bibitem{Stinespring:1955}
+W.~F.~Stinespring,
+``Positive functions on $C^*$-algebras,''
+\emph{Proc.\ Amer.\ Math.\ Soc.} \textbf{6} (1955) 211--216.
+
+\bibitem{Helton:2007}
+J.~W.~Helton, R.~Rashidi Far, and R.~Speicher,
+``Operator-valued semicircular elements: Solving a quadratic matrix equation with positivity constraints,''
+\emph{Int.\ Math.\ Res.\ Not.} \textbf{2007} (2007) rnm086,
+\href{https://arxiv.org/abs/math/0703510}{arXiv:math/0703510 [math.OA]}.
+
+\bibitem{AnshelevichWilliams:2016}
+M.~Anshelevich and J.~D.~Williams,
+``Operator-valued Jacobi parameters and examples of operator-valued distributions,''
+\emph{Bull.\ Sci.\ Math.} \textbf{145} (2018) 1--37,
+\href{https://arxiv.org/abs/1412.1280}{arXiv:1412.1280 [math.OA]}.
+
+\bibitem{Anshelevich:2007}
+M.~Anshelevich,
+``Free Meixner states,''
+\emph{Commun.\ Math.\ Phys.} \textbf{276} (2007) 863--899,
+\href{https://arxiv.org/abs/math/0702158}{arXiv:math/0702158 [math.OA]}.
+
+\bibitem{AnshelevichMashburn:2024a}
+M.~Anshelevich and J.~Mashburn,
+``Some Fock spaces with depth two action,''
+\emph{Canad.\ J.\ Math.} \textbf{77} (2025) 1890--1918,
+\href{https://arxiv.org/abs/2103.13936}{arXiv:2103.13936 [math.OA]}.
+
+\bibitem{AnshelevichMashburn:2024b}
+M.~Anshelevich and J.~Mashburn,
+``Fock representation of free convolution powers,''
+\emph{J.\ Operator Theory} \textbf{92} (2024) 77--99,
+\href{https://arxiv.org/abs/2207.12481}{arXiv:2207.12481 [math.OA]}.
+
+\bibitem{AnshelevichBelinschiFevrierNica:2013}
+M.~Anshelevich, S.~T.~Belinschi, M.~F\'evrier, and A.~Nica,
+``Convolution powers in the operator-valued framework,''
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{365} (2013) 2063--2097,
+\href{https://arxiv.org/abs/1107.2894}{arXiv:1107.2894 [math.OA]}.
+
+\bibitem{Shlyakhtenko:2011}
+D.~Shlyakhtenko,
+``On operator-valued free convolution powers,''
+\emph{Indiana Univ.\ Math.\ J.} \textbf{62} (2013) 91--97,
+\href{https://arxiv.org/abs/1110.5127}{arXiv:1110.5127 [math.OA]}.
+
+\bibitem{CharlesworthJekel:2026}
+I.~Charlesworth and D.~Jekel,
+``Operator models and analytic subordination for operator-valued free convolution powers,''
+\href{https://arxiv.org/abs/2501.09690}{arXiv:2501.09690 [math.OA]} (rev.\ Feb.\ 2026).
+
+\bibitem{AngelFriedmanHoory:2015}
+O.~Angel, J.~Friedman, and S.~Hoory,
+``The non-backtracking spectrum of the universal cover of a graph,''
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{367} (2015) 4287--4318,
+\href{https://arxiv.org/abs/0712.0192}{arXiv:0712.0192 [math.CO]}.
+
+\bibitem{BozejkoLeinertSpeicher:1996}
+M.~Bo\.zejko, M.~Leinert, and R.~Speicher,
+``Convolution and limit theorems for conditionally free random variables,''
+\emph{Pacific J.\ Math.} \textbf{175} (1996) 357--388.
+
+\bibitem{Lenczewski:2007}
+R.~Lenczewski,
+``Decompositions of the free additive convolution,''
+\emph{J.\ Funct.\ Anal.} \textbf{246} (2007) 330--365.
+
+\bibitem{Keller:2011}
+M.~Keller,
+``On the spectral theory of operators on trees,''
+Ph.D.\ thesis, Friedrich-Schiller-Universit\"at Jena (2010),
+\href{https://arxiv.org/abs/1101.2975}{arXiv:1101.2975 [math.SP]}.
+
+\bibitem{PascoeTullyDoyle:2017}
+J.~E.~Pascoe and R.~Tully-Doyle,
+``Free Pick functions: representations, asymptotic behavior and matrix monotonicity in several noncommuting variables,''
+\emph{J.\ Funct.\ Anal.} \textbf{273} (2017) 283--328,
+\href{https://arxiv.org/abs/1309.1791}{arXiv:1309.1791 [math.FA]}.
+
+\bibitem{Voiculescu:1986}
+D.~Voiculescu,
+``Addition of certain non-commuting random variables,''
+\emph{J.\ Funct.\ Anal.} \textbf{66} (1986) 323--346.
+
+\bibitem{NicaSpeicher:2006}
+A.~Nica and R.~Speicher,
+\emph{Lectures on the Combinatorics of Free Probability},
+LMS Lecture Note Series \textbf{335}, Cambridge Univ.\ Press, Cambridge (2006).
+
+\bibitem{Egervary:1954}
+E.~Egerv\'ary,
+``On the contractive linear transformations of $n$-dimensional vector space,''
+\emph{Acta Sci.\ Math.\ (Szeged)} \textbf{15} (1954) 178--182.
+
+\bibitem{Romatschke:2015gic}
+P.~Romatschke,
+``Retarded Correlators in Kinetic Theory: Branch Cuts, Poles and Hydrodynamic Onset Transitions,''
+\emph{Eur.\ Phys.\ J.\ C} \textbf{76} (2016) 352,
+\href{https://arxiv.org/abs/1512.02641}{arXiv:1512.02641 [hep-th]}.
+
+\bibitem{KurkelaWiedemann:2019}
+A.~Kurkela and U.~A.~Wiedemann,
+``Analytic structure of nonhydrodynamic modes in kinetic theory,''
+\emph{Eur.\ Phys.\ J.\ C} \textbf{79} (2019) 776,
+\href{https://arxiv.org/abs/1712.04376}{arXiv:1712.04376 [hep-ph]}.
+
+\bibitem{Grozdanov:2019uhi}
+S.~Grozdanov, P.~K.~Kovtun, A.~O.~Starinets, and P.~Tadi\'c,
+``On the convergence of the gradient expansion in hydrodynamics,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{122} (2019) 251601,
+\href{https://arxiv.org/abs/1904.01018}{arXiv:1904.01018 [hep-th]}.
+
+\bibitem{KogelbauerKarlin:2023}
+F.~Kogelbauer and I.~Karlin,
+``Exact Hydrodynamic Manifolds for the Linear Boltzmann BGK Equation I: Spectral Theory,''
+\href{https://arxiv.org/abs/2301.03069}{arXiv:2301.03069 [math-ph]} (Jan.\ 2023).
+
+\bibitem{Bajec:2024}
+M.~Bajec, S.~Grozdanov, and A.~Soloviev,
+``Spectra of correlators in the relaxation time approximation of kinetic theory,''
+\emph{JHEP} \textbf{08} (2024) 065,
+\href{https://arxiv.org/abs/2403.17769}{arXiv:2403.17769 [hep-th]}.
+
+\bibitem{Heller:2022ejw}
+M.~P.~Heller, A.~Serantes, M.~Spali\'nski, and B.~Withers,
+``Rigorous bounds on transport from causality,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{130} (2023) 261601,
+\href{https://arxiv.org/abs/2212.07434}{arXiv:2212.07434 [hep-th]}.
+
+\bibitem{Heller:2023jtd}
+M.~P.~Heller, A.~Serantes, M.~Spali\'nski, and B.~Withers,
+``The space of transport coefficients allowed by causality,''
+\emph{Nature Physics} \textbf{20} (2024) 1948
+(preprint title: ``The Hydrohedron: Bootstrapping Relativistic Hydrodynamics''),
+\href{https://arxiv.org/abs/2305.07703}{arXiv:2305.07703 [hep-th]}.
+
+\bibitem{Pajer:2026ps}
+E.~Pajer and B.~Salehian,
+``Microcausality Bounds on Real Dispersion Relations,''
+\href{https://arxiv.org/abs/2611.38176}{arXiv:2611.38176 [hep-th]} (Nov.\ 2026).
+
+\bibitem{Creminelli:2026}
+P.~Creminelli, M.~Mancini, and W.~P.~McBlain,
+``Microcausality Bounds on Dispersion Laws,''
+\href{https://arxiv.org/abs/2611.17407}{arXiv:2611.17407 [hep-th]} (Nov.\ 2026).
+
+\bibitem{Serantes:2026ser}
+A.~Serantes,
+``Rigorous bounds on transport for hydrodynamic models,''
+\href{https://arxiv.org/abs/2612.02945}{arXiv:2612.02945 [hep-th]} (Dec.\ 2026).
+
+\bibitem{Gavassino:2023caus}
+L.~Gavassino, M.~M.~Disconzi, and J.~Noronha,
+``Dispersion relations alone cannot guarantee causality,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{132} (2024) 162301,
+\href{https://arxiv.org/abs/2307.05987}{arXiv:2307.05987 [hep-th]}.
+
+\bibitem{Gavassino:2024}
+L.~Gavassino,
+``Convergence of the hydrodynamic gradient expansion in relativistic kinetic theory,''
+\emph{Phys.\ Rev.\ D} \textbf{110} (2024) 094012,
+\href{https://arxiv.org/abs/2408.14316}{arXiv:2408.14316 [nucl-th]}.
+
+\bibitem{Gavassino:2026prx}
+L.~Gavassino,
+``The Lorentzian geometry of relaxation,''
+\emph{Phys.\ Rev.\ X} \textbf{16} (2026) 041060,
+\href{https://arxiv.org/abs/2607.10148}{arXiv:2607.10148 [nucl-th]}.
+
+\bibitem{Gavassino:2026nn}
+L.~Gavassino, Z.-L.~Zhou, and J.~Noronha,
+``Hydrodynamic Universality Classes in Non-Normal Kinetic Theory,''
+\href{https://arxiv.org/abs/2612.10150}{arXiv:2612.10150 [hep-th]} (Dec.\ 2026).
+
+\bibitem{Hoult:2023clg}
+R.~E.~Hoult and P.~Kovtun,
+``Causality and classical dispersion relations,''
+\emph{Phys.\ Rev.\ D} \textbf{109} (2024) 046018,
+\href{https://arxiv.org/abs/2309.11703}{arXiv:2309.11703 [hep-th]}.
+
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,0 +1,96 @@
+{
+  "bundle": "full-fock-ucp-causal-dilation-v6",
+  "paper": "paper/main.pdf",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_summary": {
+    "loc": 1288,
+    "public_theorems": 62,
+    "headline_theorems": 26,
+    "audited_declarations": 173,
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "scope_note": "Supporting rational/algebraic identities only; no functional calculus, full Fock-space Stinespring isometry, complete positivity, perturbation proof of Theorem B, Picard/Rouche convergence, or essential-spectrum proof is formalized in Lean."
+  },
+  "theorems": [
+    {
+      "id": "Theorem A",
+      "title": "Universal Rank-One Full-Fock UCP Realization",
+      "paper_ref": "Section 2, Theorem 2.2",
+      "proof_mode": "conventional_analytic_plus_supporting_algebra_and_numerics",
+      "lean_provenance": "supporting_algebra",
+      "lean_declarations": [
+        "FullFockCausalDilation.stinespring_isometry_block",
+        "FullFockCausalDilation.stinespring_isometry_gram",
+        "FullFockCausalDilation.stinespring_dilation_delta_relation",
+        "FullFockCausalDilation.stinespring_unital",
+        "FullFockCausalDilation.stinespring_symmetric",
+        "FullFockCausalDilation.fock_damping_normal"
+      ],
+      "python_checks": [
+        "scripts/verify.py::check_1_stinespring_ucp_and_choi",
+        "scripts/verify.py::check_2_finite_depth_moments_and_taylor",
+        "scripts/verify.py::check_7_arcsine_and_real_normal_structure"
+      ]
+    },
+    {
+      "id": "Theorem B",
+      "title": "Sharp Rank-Two Linear-Lift Obstruction",
+      "paper_ref": "Section 3, Theorem 3.1",
+      "proof_mode": "conventional_algebraic_plus_supporting_algebra_and_numerics",
+      "lean_provenance": "supporting_algebra",
+      "lean_declarations": [
+        "FullFockCausalDilation.rotated_basis_orthogonal",
+        "FullFockCausalDilation.rotated_basis_diagonalizes_swap",
+        "FullFockCausalDilation.rank2_resolvent_diff_formula",
+        "FullFockCausalDilation.rank2_resolvent_mismatch",
+        "FullFockCausalDilation.rank2_sharp_at_delta_zero",
+        "FullFockCausalDilation.rank2_second_moment_mismatch"
+      ],
+      "python_checks": [
+        "scripts/verify.py::check_3_rank2_obstruction"
+      ]
+    },
+    {
+      "id": "Theorem C",
+      "title": "Tube-Preserving Normal Approximation, Picard Geometric Convergence, and Supremum Reduction",
+      "paper_ref": "Section 4, Lemma 4.1 & Theorem 4.2",
+      "proof_mode": "conventional_analytic_plus_supporting_algebra_and_numerics",
+      "lean_provenance": "supporting_algebra",
+      "lean_declarations": [
+        "FullFockCausalDilation.complex_k_tube_implies_localized",
+        "FullFockCausalDilation.tube_exit_necessity_ratio"
+      ],
+      "python_checks": [
+        "scripts/verify.py::check_4_picard_and_tube_stability"
+      ]
+    },
+    {
+      "id": "Theorem D",
+      "title": "Fock Localization-Delocalization Phase Transition & Essential-Spectrum Criterion",
+      "paper_ref": "Section 5, Theorem 5.1 & Example 5.2",
+      "proof_mode": "conventional_analytic_plus_supporting_algebra_and_arb50",
+      "lean_provenance": "supporting_algebra",
+      "lean_declarations": [
+        "FullFockCausalDilation.block_ldu_vacuum_schur",
+        "FullFockCausalDilation.block_ldu_depth2_exact",
+        "FullFockCausalDilation.real_k_im_omega_identity",
+        "FullFockCausalDilation.real_k_im_omega_threshold_iff",
+        "FullFockCausalDilation.analytic_h_gt_2_separation",
+        "FullFockCausalDilation.analytic_h_gt_2_critical_root"
+      ],
+      "python_checks": [
+        "scripts/verify.py::check_5_theorem_d_analytic_weyl_ldu"
+      ]
+    },
+    {
+      "id": "Section 6 Witnesses",
+      "title": "Self-Contained Exact-Q Discriminant & 50-Digit Arb Neumann-Rouche Localization Certificates (W5 & N8)",
+      "paper_ref": "Section 6, Table 1",
+      "proof_mode": "exact_q_discriminant_and_arb50_neumann_rouche_isolated_crossing",
+      "lean_provenance": "none",
+      "lean_declarations": [],
+      "python_checks": [
+        "scripts/verify.py::check_6_arb50_witness_certificates"
+      ]
+    }
+  ]
+}
